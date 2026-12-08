@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Campus Lost &amp; Found</h1>
+    <div id="auth-status"></div>
+  </header>
+
+  <main>
+    <section id="auth-panel" class="panel">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Username
+          <input name="username" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="20" required>
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message"></p>
+      <p>New student? <button id="show-register" class="link-button" type="button">Create an account</button></p>
+    </section>
+
+    <section id="register-panel" class="panel" hidden>
+      <h2>Create account</h2>
+      <form id="register-form">
+        <label>Username
+          <input name="username" autocomplete="username" required>
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+        </label>
+        <button type="submit">Register</button>
+      </form>
+      <p id="register-message" class="message"></p>
+    </section>
+
+    <div id="app-content" hidden>
+      <section class="panel">
+        <h2>Report an item</h2>
+        <form id="report-form">
+          <fieldset>
+            <legend>Report type</legend>
+            <label><input type="radio" name="type" value="Lost" checked> Lost</label>
+            <label><input type="radio" name="type" value="Found"> Found</label>
+          </fieldset>
+
+          <div class="form-grid">
+            <label>Item name
+              <input name="itemName" required>
+            </label>
+            <label>Category
+              <input name="category" required>
+            </label>
+            <label>Date
+              <input name="date" type="date" required>
+            </label>
+            <label>Location
+              <input name="location" required>
+            </label>
+            <label class="wide">Description
+              <textarea name="description" required></textarea>
+            </label>
+          </div>
+          <button type="submit">Save report</button>
+        </form>
+        <p id="report-message" class="message"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Search items</h2>
+        <form id="search-form" class="search-grid">
+          <label>Keyword
+            <input name="q" placeholder="Backpack">
+          </label>
+          <label>Type
+            <select name="type">
+              <option value="">Any</option>
+              <option value="Lost">Lost</option>
+              <option value="Found">Found</option>
+            </select>
+          </label>
+          <label>Category
+            <input name="category" placeholder="Bags">
+          </label>
+          <button type="submit">Search</button>
+        </form>
+        <div id="search-results" class="results"></div>
+      </section>
+
+      <section id="admin-review-view" class="panel" hidden>
+        <h2>Admin claim review</h2>
+        <p>Enter a claim ID supplied by the claimant to review it.</p>
+        <form id="claim-lookup-form" class="search-grid">
+          <label>Claim ID
+            <input name="claimId" required>
+          </label>
+          <button type="submit">Load claim</button>
+        </form>
+        <p id="admin-review-message" class="message" role="status"></p>
+        <div id="claim-review-details"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="detail-dialog">
+    <button id="close-detail" class="dialog-close" type="button" aria-label="Close">&times;</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <script src="/ClaimSubmissionView.js"></script>
+  <script src="/AdminReviewView.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

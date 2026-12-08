@@ -1,0 +1,109 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  color: white;
+  background: #244a78;
+}
+
+.topbar h1 { margin: 0; font-size: 22px; }
+
+main {
+  width: min(960px, calc(100% - 32px));
+  margin: 24px auto;
+}
+
+.panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #dbe4ef;
+  border-radius: 8px;
+  background: white;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input, textarea, select, button {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #b8c5d6;
+  border-radius: 5px;
+  font: inherit;
+}
+
+textarea { min-height: 90px; resize: vertical; }
+button { cursor: pointer; background: #e9eff7; font-weight: 700; }
+button[type="submit"] { background: #244a78; color: white; }
+
+fieldset {
+  display: flex;
+  gap: 24px;
+  margin: 0 0 16px;
+  border: 0;
+  padding: 0;
+}
+
+fieldset label { flex-direction: row; align-items: center; }
+
+.form-grid, .search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.search-grid { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
+.wide { grid-column: 1 / -1; }
+.message { min-height: 20px; color: #a83b32; }
+.link-button { min-height: auto; border: 0; padding: 0; background: none; color: #244a78; }
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.report-card {
+  border: 1px solid #dbe4ef;
+  border-radius: 6px;
+  padding: 14px;
+  background: #fbfcfe;
+}
+
+.report-card h3 { margin: 0 0 8px; }
+.report-card p { margin: 6px 0; }
+
+dialog {
+  width: min(520px, calc(100% - 32px));
+  border: 0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.dialog-close { float: right; min-height: 32px; padding: 2px 9px; }
+.claim-submission { margin-top: 20px; padding-top: 16px; border-top: 1px solid #dbe4ef; }
+.claim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.claim-details { margin-top: 16px; padding: 14px; border: 1px solid #dbe4ef; border-radius: 6px; }
+.claim-details p { overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .form-grid, .search-grid { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; gap: 12px; }
+}
